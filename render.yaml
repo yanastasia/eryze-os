@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: eryze-os-mission-control
+    runtime: python
+    plan: free
+    buildCommand: pip install -e ".[dev]"
+    startCommand: uvicorn eryze_os.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: ERYZE_APP_ENV
+        value: production
+      - key: NOTION_PARENT_PAGE_ID
+        value: 32e8ff2c0c2b802daa25d05b989b0d74
+      - key: ERYZE_HQ_PAGE_ID
+        value: 2958ff2c0c2b80389059de2c29f48e96
+      - key: NOTION_TOKEN
+        sync: false
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
